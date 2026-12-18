@@ -15,7 +15,7 @@ import {
   Type,
   ArrowRight,
   ArrowUpRight,
-  Braces,
+  Receipt,
 } from "lucide-react";
 import { MobileNav } from "../components/layout/MobileNav";
 
@@ -63,10 +63,10 @@ const tools = [
     color: "bg-cyan-50 text-cyan-600",
   },
   {
-    id: "json",
-    name: "JSON Formatter",
-    description: "Format, minify and validate JSON safely.",
-    icon: Braces,
+    id: "bill-splitter",
+    name: "Bill Splitter",
+    description: "Split a shared bill and tip fairly.",
+    icon: Receipt,
     color: "bg-fuchsia-50 text-fuchsia-600",
   },
   {

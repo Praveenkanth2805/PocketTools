@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DownloadCloud, RefreshCw } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 
-const APP_VERSION = "1.0.2";
+const APP_VERSION = "1.0.3";
 
 function compareVersions(left: string, right: string) {
   const leftParts = left.split(".").map(Number);

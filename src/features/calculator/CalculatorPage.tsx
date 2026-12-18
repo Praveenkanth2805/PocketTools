@@ -10,7 +10,7 @@ const calculate = (left: number, right: number, operator: Operator) => {
   return right === 0 ? NaN : left / right;
 };
 const clean = (value: number) => Number.isFinite(value) ? String(Number(value.toPrecision(12))) : "Error";
-const labels: Record<string, string> = { "-": "\u2212", "*": "\u00d7", "/": "\u00f7", sign: "\u00b1" };
+const labels: Record<string, string> = { "+": "+", "-": "\u2212", "*": "\u00d7", "/": "\u00f7", sign: "\u00b1" };
 
 export function CalculatorPage() {
   const [display, setDisplay] = useState("0");
@@ -95,7 +95,7 @@ export function CalculatorPage() {
             const isOperator = ["/", "*", "-", "+", "="].includes(key);
             const isUtility = ["AC", "backspace", "%", "sign"].includes(key);
             return <button key={key} type="button" onClick={() => press(key)} aria-label={key === "backspace" ? "Backspace" : labels[key] || key}
-              className={`min-h-[clamp(3.5rem,13vw,4.5rem)] touch-manipulation rounded-2xl text-xl font-semibold transition active:scale-[.96] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 sm:rounded-[1.35rem] ${isOperator ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700" : isUtility ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100" : "bg-slate-100 text-slate-800 hover:bg-slate-200"} ${key === "0" ? "col-span-2" : ""}`}>
+              className={`min-h-[clamp(3.5rem,13vw,4.5rem)] touch-manipulation rounded-2xl border border-transparent text-xl font-semibold transition active:scale-[.96] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 sm:rounded-[1.35rem] ${isOperator && key !== "=" ? "bg-amber-500 text-white shadow-sm hover:bg-amber-600" : key === "=" ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700" : isUtility ? "bg-slate-200 text-slate-800 hover:bg-slate-300" : "border-slate-100 bg-slate-50 text-slate-900 hover:bg-slate-100"} ${waiting && operator === key ? "ring-2 ring-amber-300 ring-offset-2" : ""} ${key === "0" ? "col-span-2" : ""}`}>
               {key === "backspace" ? <Delete size={20} className="mx-auto" /> : labels[key] || key}
             </button>;
           })}

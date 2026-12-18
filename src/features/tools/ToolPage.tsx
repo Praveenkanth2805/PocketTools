@@ -16,7 +16,7 @@ const FavoritesPage = lazy(() => import("../favorites/FavoritesPage").then((modu
 const HistoryPage = lazy(() => import("../history/HistoryPage").then((module) => ({ default: module.HistoryPage })));
 const SettingsPage = lazy(() => import("../settings/SettingsPage").then((module) => ({ default: module.SettingsPage })));
 const AboutPage = lazy(() => import("../settings/AboutPage").then((module) => ({ default: module.AboutPage })));
-const JsonPage = lazy(() => import("../json-tools/JsonPage").then((module) => ({ default: module.JsonPage })));
+const BillSplitterPage = lazy(() => import("../bill-splitter/BillSplitterPage").then((module) => ({ default: module.BillSplitterPage })));
 
 const tools: Record<string, { title: string; component: React.ReactNode }> = {
   qr: { title: "QR Tools", component: <QRTools /> },
@@ -25,7 +25,7 @@ const tools: Record<string, { title: string; component: React.ReactNode }> = {
   calculator: { title: "Calculator", component: <CalculatorPage /> },
   password: { title: "Password Generator", component: <PasswordPage /> },
   text: { title: "Text Tools", component: <TextPage /> },
-  json: { title: "JSON Formatter", component: <JsonPage /> },
+  "bill-splitter": { title: "Bill Splitter", component: <BillSplitterPage /> },
   converter: { title: "Unit Converter", component: <ConverterPage /> },
   time: { title: "Time Tools", component: <TimePage /> },
   favorites: { title: "Favorites", component: <FavoritesPage /> },
