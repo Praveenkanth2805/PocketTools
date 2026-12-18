@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, RefreshCw } from "lucide-react";
+import { Check, Copy, LockKeyhole, RefreshCw } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 
 export function PasswordPage() {
@@ -9,6 +9,7 @@ export function PasswordPage() {
   const [numbers, setNumbers] = useState(true);
   const [symbols, setSymbols] = useState(true);
   const [password, setPassword] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const generate = () => {
     let chars = "";
@@ -30,7 +31,10 @@ export function PasswordPage() {
 
   return (
     <Panel>
-      <h2 className="mb-4 font-bold">Password settings</h2>
+      <div className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600"><LockKeyhole size={21} /></span>
+        <div><h2 className="font-bold">Create a password</h2><p className="text-xs text-slate-500">Choose what to include.</p></div>
+      </div>
 
       <label className="mb-2 block text-sm">
         Length: {length}
@@ -45,23 +49,23 @@ export function PasswordPage() {
         className="mb-4 w-full"
       />
 
-      <div className="grid grid-cols-2 gap-3 text-sm">
-        <label className="flex items-center gap-2">
+      <div className="grid grid-cols-2 gap-2 text-sm">
+        <label className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3">
           <input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} />
           Uppercase
         </label>
 
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3">
           <input type="checkbox" checked={lower} onChange={(e) => setLower(e.target.checked)} />
           Lowercase
         </label>
 
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3">
           <input type="checkbox" checked={numbers} onChange={(e) => setNumbers(e.target.checked)} />
           Numbers
         </label>
 
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3">
           <input type="checkbox" checked={symbols} onChange={(e) => setSymbols(e.target.checked)} />
           Symbols
         </label>
@@ -69,22 +73,23 @@ export function PasswordPage() {
 
       <button
         onClick={generate}
-        className="mt-5 flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white"
+        disabled={!upper && !lower && !numbers && !symbols}
+        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <RefreshCw size={16} />
         Generate Password
       </button>
 
       {password && (
-        <div className="mt-5 break-all rounded-xl bg-slate-100 p-4 font-mono text-sm">
-          {password}
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p className="break-all font-mono text-base leading-7 text-slate-900">{password}</p>
 
           <button
-            onClick={() => navigator.clipboard.writeText(password)}
-            className="mt-3 flex items-center gap-2 font-sans text-sm font-semibold text-indigo-600"
+            onClick={async () => { await navigator.clipboard.writeText(password); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }}
+            className="mt-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2 font-sans text-sm font-semibold text-indigo-600 shadow-sm"
           >
-            <Copy size={16} />
-            Copy password
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? "Copied" : "Copy password"}
           </button>
         </div>
       )}

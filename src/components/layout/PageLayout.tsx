@@ -11,28 +11,25 @@ export function PageLayout({ children, title }: PageLayoutProps) {
   const navigate = useNavigate();
 
   return (
-    <main className="min-h-screen bg-[#f8f9fc] px-4 py-5 text-slate-900 sm:px-8 sm:py-8">
+    <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:px-8 sm:py-9">
       <div className="mx-auto max-w-3xl">
         <header className="mb-7">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-2 py-2 shadow-sm sm:px-3">
             <button
               onClick={() => navigate("/")}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200"
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-indigo-700"
             >
               <ArrowLeft size={18} />
               Home
             </button>
 
-            <span className="text-sm font-bold tracking-tight text-indigo-600">
-              PocketTools
-            </span>
+            <button onClick={() => navigate("/")} aria-label="PocketTools home" className="rounded-xl p-1.5 transition hover:bg-slate-100">
+              <img src="/icon/pockettools.svg" alt="PocketTools" className="h-8 w-8 rounded-lg" />
+            </button>
           </div>
 
-          <div className="mt-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-              PocketTools
-            </p>
-            <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
+          <div className="px-1 pt-6 sm:pt-8">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
               {title}
             </h1>
           </div>

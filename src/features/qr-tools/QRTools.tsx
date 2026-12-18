@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { BrowserMultiFormatReader } from "@zxing/browser";
-import { Download, Share2 } from "lucide-react";
+import { Download, QrCode, ScanLine, Share2 } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
@@ -79,7 +79,10 @@ export function QRTools() {
   return (
     <div className="space-y-5">
       <Panel>
-        <h2 className="mb-3 text-lg font-bold">QR Code Generator</h2>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><QrCode size={21} /></span>
+          <div><h2 className="font-bold">Create a QR code</h2><p className="text-xs text-slate-500">Turn text or a link into a shareable code.</p></div>
+        </div>
 
         <textarea
           value={value}
@@ -90,7 +93,7 @@ export function QRTools() {
 
         <button
           onClick={generate}
-          className="mt-3 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white"
+          className="mt-3 w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 sm:w-auto"
         >
           Generate QR
         </button>
@@ -103,16 +106,16 @@ export function QRTools() {
               className="w-52 rounded-xl border p-2"
             />
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="grid w-full max-w-sm grid-cols-2 gap-2">
             <a
               href={image}
               download="pockettools-qr.png"
-              className="flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold"
+              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-3 text-sm font-semibold transition hover:bg-slate-50"
             >
               <Download size={16} />
               Download QR
             </a>
-            <button onClick={share} className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+            <button onClick={share} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
               <Share2 size={16} /> Share QR
             </button>
             </div>
@@ -121,12 +124,15 @@ export function QRTools() {
       </Panel>
 
       <Panel>
-        <h2 className="mb-3 text-lg font-bold">QR Code Scanner</h2>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><ScanLine size={21} /></span>
+          <div><h2 className="font-bold">Scan a QR code</h2><p className="text-xs text-slate-500">Use your camera to read a code.</p></div>
+        </div>
 
         {scanning && (
           <video
             ref={videoRef}
-            className="mb-3 w-full rounded-xl bg-black"
+            className="mb-3 w-full rounded-2xl bg-black"
           />
         )}
 
@@ -135,7 +141,7 @@ export function QRTools() {
             setResult("");
             setScanning(!scanning);
           }}
-          className="rounded-xl border px-4 py-3 text-sm font-semibold"
+          className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold transition hover:bg-slate-50 sm:w-auto"
         >
           {scanning ? "Stop Scanner" : "Start Camera Scanner"}
         </button>

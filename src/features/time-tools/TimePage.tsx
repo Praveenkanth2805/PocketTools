@@ -50,16 +50,16 @@ export function TimePage() {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div className="grid gap-4 sm:grid-cols-2">
       <Panel>
-        <h2 className="mb-3 font-bold">Countdown Timer</h2>
+        <div className="mb-2 flex items-center justify-between"><h2 className="font-bold">Countdown timer</h2><span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700">MS</span></div>
 
-        <div className="py-4 text-center text-5xl font-bold tabular-nums">
+        <div className="py-5 text-center text-4xl font-bold tabular-nums tracking-tight sm:text-5xl">
           {formatMs(remaining)}
         </div>
 
-        <label className="block text-sm text-slate-500">
-          Duration in seconds (milliseconds supported)
+        <label className="block text-xs font-medium text-slate-500">
+          Duration in seconds (3 decimal places)
         </label>
 
         <input
@@ -73,14 +73,14 @@ export function TimePage() {
             setDuration(next);
             setRemaining(next);
           }}
-          className="mt-2 w-full rounded-xl border p-3"
+          className="mt-2 w-full border p-3 tabular-nums"
         />
 
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => setTimerRunning(!timerRunning)}
             disabled={remaining === 0}
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
           >
             {timerRunning ? <Pause size={16} /> : <Play size={16} />}
             {timerRunning ? "Pause" : "Start"}
@@ -91,7 +91,7 @@ export function TimePage() {
               setTimerRunning(false);
               setRemaining(duration);
             }}
-            className="flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold transition hover:bg-slate-50"
           >
             <RotateCcw size={16} />
             Reset
@@ -100,9 +100,9 @@ export function TimePage() {
       </Panel>
 
       <Panel>
-        <h2 className="mb-3 font-bold">Stopwatch</h2>
+        <div className="mb-2 flex items-center justify-between"><h2 className="font-bold">Stopwatch</h2><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">MS</span></div>
 
-        <p className="py-4 text-center text-4xl font-bold tabular-nums">
+        <p className="py-5 text-center text-4xl font-bold tabular-nums tracking-tight">
           {formatMs(elapsed)}
         </p>
 
@@ -112,7 +112,7 @@ export function TimePage() {
               if (stopwatchRunning) elapsedBase.current = elapsed;
               setStopwatchRunning(!stopwatchRunning);
             }}
-            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white"
+            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
             {stopwatchRunning ? <Pause size={16} /> : <Play size={16} />}
             {stopwatchRunning ? "Pause" : "Start"}
@@ -124,7 +124,7 @@ export function TimePage() {
               elapsedBase.current = 0;
               setElapsed(0);
             }}
-            className="flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold transition hover:bg-slate-50"
           >
             <RotateCcw size={16} />
             Reset
@@ -132,15 +132,12 @@ export function TimePage() {
         </div>
       </Panel>
 
-      <Panel>
-        <h2 className="mb-2 font-bold">Local Time</h2>
-        <p className="text-2xl font-semibold">
-          {now.toLocaleTimeString()}
-        </p>
-        <p className="mt-1 text-sm text-slate-500">
-          {now.toLocaleDateString()}
-        </p>
-      </Panel>
+      <div className="sm:col-span-2"><Panel>
+        <div className="flex items-center justify-between gap-3">
+          <div><h2 className="font-bold">Local time</h2><p className="mt-1 text-sm text-slate-500">{now.toLocaleDateString()}</p></div>
+          <p className="text-xl font-semibold tabular-nums sm:text-2xl">{now.toLocaleTimeString()}</p>
+        </div>
+      </Panel></div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { History as HistoryIcon, Trash2 } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
@@ -14,30 +15,31 @@ export function HistoryPage() {
 
   return (
     <Panel>
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-bold">Recent activity</h2>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div><h2 className="font-bold">Recent activity</h2><p className="mt-1 text-xs text-slate-500">Your latest tools and QR content.</p></div>
 
-        <button
+        {history.length > 0 && <button
           onClick={clear}
-          className="text-xs font-semibold text-rose-600"
+          className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
         >
-          Clear history
-        </button>
+          <Trash2 size={14} /> Clear
+        </button>}
       </div>
 
+      <div className="grid gap-2">
       {history.map((item, index) => (
-        <p
+        <div
           key={`${item}-${index}`}
-          className="break-all border-b py-3 text-sm last:border-0"
+          className="flex min-w-0 items-center gap-3 rounded-xl border border-slate-100 px-3 py-3"
         >
-          {item}
-        </p>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><HistoryIcon size={17} /></span>
+          <p className="min-w-0 break-all text-sm text-slate-700">{item}</p>
+        </div>
       ))}
+      </div>
 
       {!history.length && (
-        <p className="text-sm text-slate-500">
-          No recent activity yet.
-        </p>
+        <div className="rounded-2xl bg-slate-50 px-5 py-10 text-center"><HistoryIcon size={28} className="mx-auto mb-3 text-slate-300" /><p className="font-semibold text-slate-700">Nothing here yet</p><p className="mt-1 text-sm text-slate-500">Tools you open will show up here.</p></div>
       )}
     </Panel>
   );

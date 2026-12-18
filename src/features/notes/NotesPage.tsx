@@ -80,9 +80,10 @@ export function NotesPage() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search notes..."
-        className="w-full rounded-xl border bg-white p-3 text-sm"
+        className="w-full border bg-white p-3 text-sm shadow-sm"
       />
 
+      <div className="grid gap-3">
       {filtered.map((note) => (
         <Panel key={note.id}>
           <div className="flex items-start justify-between gap-3">
@@ -126,11 +127,10 @@ export function NotesPage() {
           </div>
         </Panel>
       ))}
+      </div>
 
       {!filtered.length && (
-        <p className="py-8 text-center text-sm text-slate-500">
-          No notes found.
-        </p>
+        <Panel><p className="py-4 text-center text-sm text-slate-500">{query ? "No notes match your search." : "No notes yet. Create one to get started."}</p></Panel>
       )}
     </div>
   );

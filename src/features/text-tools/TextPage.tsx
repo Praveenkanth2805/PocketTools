@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy } from "lucide-react";
+import { Copy, Type } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 
 export function TextPage() {
@@ -32,6 +32,10 @@ export function TextPage() {
 
   return (
     <Panel>
+      <div className="mb-4 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700"><Type size={20} /></span>
+        <div><h2 className="font-bold">Transform text</h2><p className="text-xs text-slate-500">Your text stays on this device.</p></div>
+      </div>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -52,7 +56,7 @@ export function TextPage() {
           <button
             key={action}
             onClick={() => transform(action)}
-            className="rounded-lg border px-3 py-2 text-xs font-semibold hover:bg-slate-50"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
           >
             {label}
           </button>

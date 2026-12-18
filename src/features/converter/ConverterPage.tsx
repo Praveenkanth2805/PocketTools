@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowLeftRight, Ruler } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 
 const units: Record<string, Record<string, number>> = {
@@ -58,6 +59,10 @@ export function ConverterPage() {
 
   return (
     <Panel>
+      <div className="mb-5 flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600"><Ruler size={21} /></span>
+        <div><h2 className="font-bold">Unit converter</h2><p className="text-xs text-slate-500">Convert common units instantly.</p></div>
+      </div>
       <label className="mb-2 block text-sm font-semibold">
         Category
       </label>
@@ -65,7 +70,7 @@ export function ConverterPage() {
       <select
         value={category}
         onChange={(e) => changeCategory(e.target.value)}
-        className="mb-4 w-full rounded-xl border p-3 text-sm"
+        className="mb-5 w-full border p-3 text-sm"
       >
         <option value="length">Length</option>
         <option value="weight">Weight</option>
@@ -82,24 +87,28 @@ export function ConverterPage() {
         type="number"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="mb-4 w-full rounded-xl border p-3 text-sm"
+        className="mb-4 w-full border p-3 text-lg font-semibold tabular-nums"
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <select
           value={from}
           onChange={(e) => setFrom(e.target.value)}
-          className="min-w-0 rounded-xl border p-3 text-sm"
+          aria-label="Convert from"
+          className="min-w-0 border p-3 text-sm"
         >
           {(category === "temperature" ? ["C", "F"] : options).map((unit) => (
             <option key={unit}>{unit}</option>
           ))}
         </select>
 
+        <ArrowLeftRight size={17} className="text-slate-400" />
+
         <select
           value={to}
           onChange={(e) => setTo(e.target.value)}
-          className="min-w-0 rounded-xl border p-3 text-sm"
+          aria-label="Convert to"
+          className="min-w-0 border p-3 text-sm"
         >
           {(category === "temperature" ? ["C", "F"] : options).map((unit) => (
             <option key={unit}>{unit}</option>
@@ -107,7 +116,7 @@ export function ConverterPage() {
         </select>
       </div>
 
-      <div className="mt-5 rounded-xl bg-indigo-50 p-4">
+      <div className="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4">
         <p className="text-xs font-semibold text-indigo-600">RESULT</p>
 
         <p className="mt-1 break-all text-2xl font-bold text-indigo-900">
