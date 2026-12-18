@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { BrowserMultiFormatReader } from "@zxing/browser";
-import { Download } from "lucide-react";
+import { Download, Share2 } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
@@ -27,6 +27,24 @@ export function QRTools() {
       save(STORAGE_KEYS.history, [value, ...history].slice(0, 50));
     } catch {
       setResult("Unable to generate QR code.");
+    }
+  };
+
+  const share = async () => {
+    if (!image) return;
+    try {
+      const response = await fetch(image);
+      const file = new File([await response.blob()], "pockettools-qr.png", { type: "image/png" });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        await navigator.share({ title: "PocketTools QR code", files: [file] });
+      } else if (navigator.share) {
+        await navigator.share({ title: "PocketTools QR code", text: value });
+      } else {
+        await navigator.clipboard.writeText(value);
+        setResult("QR content copied to clipboard. Share it from any app.");
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name !== "AbortError") setResult("Unable to share QR code.");
     }
   };
 
@@ -85,6 +103,7 @@ export function QRTools() {
               className="w-52 rounded-xl border p-2"
             />
 
+            <div className="flex flex-wrap justify-center gap-2">
             <a
               href={image}
               download="pockettools-qr.png"
@@ -93,6 +112,10 @@ export function QRTools() {
               <Download size={16} />
               Download QR
             </a>
+            <button onClick={share} className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+              <Share2 size={16} /> Share QR
+            </button>
+            </div>
           </div>
         )}
       </Panel>

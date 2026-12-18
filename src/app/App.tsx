@@ -9,7 +9,9 @@ import {
   LockKeyhole,
   QrCode,
   Search,
-  Settings2,
+  Settings,
+  Heart,
+  History,
   Type,
   ArrowRight,
   ArrowUpRight,
@@ -95,9 +97,7 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
-              <Settings2 size={22} />
-            </div>
+            <img src="/icon/icon.png" alt="PocketTools" className="h-10 w-10 rounded-xl object-cover shadow-sm" />
 
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900">
@@ -110,11 +110,11 @@ export function App() {
           </Link>
 
           <button
-            onClick={() => navigate("/tools/settings")}
+            onClick={() => navigate("/tools/about")}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-indigo-600"
-            aria-label="Settings"
+            aria-label="About and updates"
           >
-            <Settings2 size={19} />
+            <Settings size={19} />
           </button>
         </div>
       </header>
@@ -152,6 +152,11 @@ export function App() {
             />
           </div>
         </section>
+
+        <nav aria-label="Quick links" className="mb-8 flex gap-3">
+          <Link to="/tools/favorites" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><Heart size={17} />Favorites</Link>
+          <Link to="/tools/history" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><History size={17} />History</Link>
+        </nav>
 
         <section>
           <div className="mb-4 flex items-center justify-between sm:mb-6">
@@ -231,7 +236,7 @@ export function App() {
             </div>
 
             <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 lg:flex">
-              <Settings2 size={48} strokeWidth={1.5} />
+              <img src="/icon/icon.png" alt="" className="h-16 w-16 rounded-2xl object-cover" />
             </div>
           </div>
         </section>

@@ -36,7 +36,7 @@ export function FavoritesPage() {
       <h2 className="mb-4 font-bold">Your favorite tools</h2>
 
       <div className="space-y-2">
-        {tools.map(([id, name]) => (
+        {tools.filter(([id]) => favorites.includes(id)).map(([id, name]) => (
           <div
             key={id}
             className="flex items-center justify-between rounded-xl border p-3"
@@ -61,6 +61,16 @@ export function FavoritesPage() {
                 }
               />
             </button>
+          </div>
+        ))}
+        {!favorites.length && <p className="py-6 text-center text-sm text-slate-500">No favorites yet. Add tools here to reach them quickly.</p>}
+      </div>
+      <h3 className="mb-3 mt-6 font-semibold">Add tools</h3>
+      <div className="space-y-2">
+        {tools.filter(([id]) => !favorites.includes(id)).map(([id, name]) => (
+          <div key={id} className="flex items-center justify-between rounded-xl border p-3">
+            <span className="text-sm font-medium">{name}</span>
+            <button onClick={() => toggle(id)} className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-indigo-600">Add</button>
           </div>
         ))}
       </div>

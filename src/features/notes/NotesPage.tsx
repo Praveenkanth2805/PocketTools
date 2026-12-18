@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pin, Plus, Trash2 } from "lucide-react";
+import { Pin, Plus, Trash2, X } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
@@ -17,6 +17,7 @@ export function NotesPage() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [query, setQuery] = useState("");
+  const [editorOpen, setEditorOpen] = useState(false);
 
   useEffect(() => {
     save(STORAGE_KEYS.notes, notes);
@@ -37,6 +38,7 @@ export function NotesPage() {
 
     setTitle("");
     setContent("");
+    setEditorOpen(false);
   };
 
   const filtered = notes
@@ -48,30 +50,31 @@ export function NotesPage() {
   return (
     <div className="space-y-5">
       <Panel>
-        <h2 className="mb-3 font-bold">Create a note</h2>
-
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Note title"
-          className="mb-3 w-full rounded-xl border p-3 text-sm"
-        />
-
-        <textarea
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-          placeholder="Write your thoughts..."
-          className="min-h-28 w-full rounded-xl border p-3 text-sm"
-        />
-
         <button
-          onClick={addNote}
-          className="mt-3 flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white"
+          onClick={() => setEditorOpen(true)}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white"
         >
           <Plus size={17} />
-          Add Note
+          Create a note
         </button>
       </Panel>
+
+      {editorOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditorOpen(false); }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="note-editor-title" className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 id="note-editor-title" className="text-lg font-bold">Create a note</h2>
+              <button onClick={() => setEditorOpen(false)} aria-label="Close note editor" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X size={18} /></button>
+            </div>
+            <input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Note title" className="mb-3 w-full rounded-xl border p-3 text-sm" />
+            <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write your thoughts..." className="min-h-40 w-full rounded-xl border p-3 text-sm" />
+            <div className="mt-4 flex justify-end gap-2">
+              <button onClick={() => setEditorOpen(false)} className="rounded-xl border px-4 py-3 text-sm font-semibold">Cancel</button>
+              <button onClick={addNote} className="rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white">Save note</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       <input
         value={query}

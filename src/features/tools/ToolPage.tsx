@@ -15,6 +15,7 @@ import { TimePage } from "../time-tools/TimePage";
 import { FavoritesPage } from "../favorites/FavoritesPage";
 import { HistoryPage } from "../history/HistoryPage";
 import { SettingsPage } from "../settings/SettingsPage";
+import { AboutPage } from "../settings/AboutPage";
 
 const tools: Record<string, { title: string; component: React.ReactNode }> = {
   qr: { title: "QR Tools", component: <QRTools /> },
@@ -28,6 +29,7 @@ const tools: Record<string, { title: string; component: React.ReactNode }> = {
   favorites: { title: "Favorites", component: <FavoritesPage /> },
   history: { title: "History", component: <HistoryPage /> },
   settings: { title: "Settings", component: <SettingsPage /> },
+  about: { title: "About PocketTools", component: <AboutPage /> },
 };
 
 export function ToolPage() {
