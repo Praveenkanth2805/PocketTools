@@ -26,7 +26,7 @@ export function AboutPage() {
     <div className="space-y-5">
       <Panel>
         <div className="flex items-center gap-4">
-          <img src="/icon/icon.png" alt="PocketTools" className="h-16 w-16 rounded-2xl object-cover" />
+          <img src="/icon/pockettools.svg" alt="PocketTools" className="h-16 w-16 rounded-2xl object-cover" />
           <div><h2 className="text-xl font-bold">PocketTools</h2><p className="text-sm text-slate-500">Version {APP_VERSION}</p></div>
         </div>
         <p className="mt-5 text-sm leading-6 text-slate-600">A collection of simple, useful tools for everyday tasks.</p>

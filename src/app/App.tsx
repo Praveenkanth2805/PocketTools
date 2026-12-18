@@ -97,8 +97,11 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3">
-            <img src="/icon/icon.png" alt="PocketTools" className="h-10 w-10 rounded-xl object-cover shadow-sm" />
-
+            <img
+              src="/icon/pockettools.svg"
+              alt="PocketTools"
+              className="h-10 w-10 rounded-xl bg-blue-600 p-1 object-contain shadow-sm"
+            />
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900">
                 PocketTools
@@ -111,7 +114,7 @@ export function App() {
 
           <button
             onClick={() => navigate("/tools/about")}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-indigo-600"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-600 text-white transition hover:bg-blue-700"
             aria-label="About and updates"
           >
             <Settings size={19} />
@@ -236,7 +239,7 @@ export function App() {
             </div>
 
             <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 lg:flex">
-              <img src="/icon/icon.png" alt="" className="h-16 w-16 rounded-2xl object-cover" />
+              <img src="/icon/pockettools.svg" alt="" className="h-16 w-16 rounded-2xl object-cover" />
             </div>
           </div>
         </section>

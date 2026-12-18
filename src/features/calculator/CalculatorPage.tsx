@@ -1,103 +1,103 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Delete, Keyboard, RotateCcw } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
+
+type Operator = "+" | "-" | "*" | "/";
+const calculate = (left: number, right: number, operator: Operator) => {
+  if (operator === "+") return left + right;
+  if (operator === "-") return left - right;
+  if (operator === "*") return left * right;
+  return right === 0 ? NaN : left / right;
+};
+const clean = (value: number) => Number.isFinite(value) ? String(Number(value.toPrecision(12))) : "Error";
+const labels: Record<string, string> = { "-": "\u2212", "*": "\u00d7", "/": "\u00f7", sign: "\u00b1" };
 
 export function CalculatorPage() {
   const [display, setDisplay] = useState("0");
   const [previous, setPrevious] = useState<number | null>(null);
-  const [operator, setOperator] = useState("");
-  const [fresh, setFresh] = useState(false);
+  const [operator, setOperator] = useState<Operator | null>(null);
+  const [waiting, setWaiting] = useState(false);
+  const [expression, setExpression] = useState("");
 
-  const press = (key: string) => {
-    if (key === "AC") {
-      setDisplay("0");
-      setPrevious(null);
-      setOperator("");
-      setFresh(false);
-      return;
-    }
-
-    if (["+", "-", "×", "÷"].includes(key)) {
-      setPrevious(Number(display));
-      setOperator(key);
-      setFresh(true);
-      return;
-    }
-
-    if (key === "=") {
-      if (previous === null || !operator) return;
-
-      const current = Number(display);
-      const result =
-        operator === "+" ? previous + current
-        : operator === "-" ? previous - current
-        : operator === "×" ? previous * current
-        : current === 0 ? NaN : previous / current;
-
-      setDisplay(
-        String(Number.isFinite(result) ? Number(result.toFixed(10)) : "Error")
-      );
-
-      setPrevious(null);
-      setOperator("");
-      setFresh(true);
-      return;
-    }
-
-    if (key === "%") {
-      setDisplay(String(Number(display) / 100));
-      return;
-    }
-
-    if (key === "±") {
-      setDisplay(String(Number(display) * -1));
-      return;
-    }
-
-    if (key === ".") {
-      if (!display.includes(".")) setDisplay(display + ".");
-      return;
-    }
-
-    setDisplay(
-      fresh || display === "0" || display === "Error"
-        ? key
-        : display + key
-    );
-
-    setFresh(false);
+  const clear = () => {
+    setDisplay("0"); setPrevious(null); setOperator(null); setWaiting(false); setExpression("");
   };
 
-  const keys = [
-    "AC", "±", "%", "÷",
-    "7", "8", "9", "×",
-    "4", "5", "6", "-",
-    "1", "2", "3", "+",
-    "0", ".", "=",
-  ];
+  const press = (key: string) => {
+    if (/^\d$/.test(key)) {
+      setDisplay((current) => waiting || current === "0" || current === "Error" ? key : current.length < 16 ? current + key : current);
+      setWaiting(false);
+      return;
+    }
+    if (key === ".") {
+      if (waiting || display === "Error") { setDisplay("0."); setWaiting(false); }
+      else if (!display.includes(".")) setDisplay(`${display}.`);
+      return;
+    }
+    if (key === "AC") { clear(); return; }
+    if (key === "backspace") {
+      if (!waiting) setDisplay((current) => current.length <= 1 || (current.length === 2 && current.startsWith("-")) ? "0" : current.slice(0, -1));
+      return;
+    }
+    if (key === "sign") { if (display !== "0" && display !== "Error") setDisplay(String(-Number(display))); return; }
+    if (key === "%") { setDisplay(clean(Number(display) / 100)); return; }
 
+    if (["+", "-", "*", "/"].includes(key)) {
+      const nextOperator = key as Operator;
+      const current = Number(display);
+      if (previous !== null && operator && !waiting) {
+        const result = calculate(previous, current, operator);
+        setDisplay(clean(result)); setPrevious(result); setExpression(`${clean(result)} ${labels[nextOperator]}`);
+      } else {
+        setPrevious(current); setExpression(`${display} ${labels[nextOperator]}`);
+      }
+      setOperator(nextOperator); setWaiting(true);
+      return;
+    }
+    if (key === "=") {
+      if (previous === null || !operator) return;
+      const result = calculate(previous, Number(display), operator);
+      setExpression(`${clean(previous)} ${labels[operator]} ${display} =`);
+      setDisplay(clean(result)); setPrevious(null); setOperator(null); setWaiting(true);
+    }
+  };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = event.key;
+      if (/^\d$/.test(key) || key === ".") { press(key); event.preventDefault(); }
+      else if (key === "Enter" || key === "=") { press("="); event.preventDefault(); }
+      else if (key === "Escape") clear();
+      else if (key === "Backspace") { press("backspace"); event.preventDefault(); }
+      else if (["+", "-", "*", "/"].includes(key)) { press(key); event.preventDefault(); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  const keys = ["AC", "backspace", "%", "/", "7", "8", "9", "*", "4", "5", "6", "-", "1", "2", "3", "+", "sign", "0", ".", "="];
   return (
-    <Panel>
-      <div className="mb-4 break-all rounded-xl bg-slate-100 p-5 text-right text-3xl font-semibold tabular-nums">
-        {display}
-      </div>
-
-      <div className="grid grid-cols-4 gap-2">
-        {keys.map((key) => (
-          <button
-            key={key}
-            onClick={() => press(key)}
-            className={`min-h-14 rounded-xl text-lg font-semibold ${
-              ["÷", "×", "-", "+", "="].includes(key)
-                ? "bg-indigo-600 text-white"
-                : key === "AC"
-                  ? "bg-rose-100 text-rose-700"
-                  : "bg-slate-100 hover:bg-slate-200"
-            } ${key === "0" ? "col-span-2" : ""}`}
-          >
-            {key}
-          </button>
-        ))}
-      </div>
-    </Panel>
+    <div className="mx-auto max-w-md space-y-4">
+      <Panel>
+        <div className="mb-4 min-h-32 rounded-2xl bg-slate-950 px-5 py-4 text-right text-white">
+          <p className="h-6 truncate text-sm text-slate-400" aria-live="polite">{expression || "PocketTools Calculator"}</p>
+          <p className="mt-3 overflow-x-auto text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl" aria-live="polite">{display}</p>
+        </div>
+        <div className="grid grid-cols-4 gap-2.5">
+          {keys.map((key) => {
+            const isOperator = ["/", "*", "-", "+", "="].includes(key);
+            const isUtility = ["AC", "backspace", "%", "sign"].includes(key);
+            return <button key={key} type="button" onClick={() => press(key)} aria-label={key === "backspace" ? "Backspace" : labels[key] || key}
+              className={`min-h-14 rounded-2xl text-lg font-semibold transition active:scale-[.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 ${isOperator ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700" : isUtility ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100" : "bg-slate-100 text-slate-800 hover:bg-slate-200"} ${key === "0" ? "col-span-2" : ""}`}>
+              {key === "backspace" ? <Delete size={20} className="mx-auto" /> : labels[key] || key}
+            </button>;
+          })}
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-400">
+          <span className="flex items-center gap-1.5"><Keyboard size={14} /> Keyboard supported</span>
+          <button onClick={clear} className="flex items-center gap-1.5 font-medium hover:text-indigo-600"><RotateCcw size={13} /> Clear</button>
+        </div>
+      </Panel>
+    </div>
   );
 }
