@@ -12,6 +12,7 @@ const formatMs = (milliseconds: number) => {
 
 export function TimePage() {
   const [duration, setDuration] = useState(60000);
+  const [durationInput, setDurationInput] = useState("60");
   const [remaining, setRemaining] = useState(60000);
   const [timerRunning, setTimerRunning] = useState(false);
   const timerEnd = useRef(0);
@@ -66,12 +67,17 @@ export function TimePage() {
           type="number"
           min="0.001"
           step="0.001"
-          value={duration / 1000}
+          value={durationInput}
           disabled={timerRunning}
           onChange={(e) => {
-            const next = Math.max(1, Math.round((Number(e.target.value) || 0.001) * 1000));
-            setDuration(next);
-            setRemaining(next);
+              const raw = e.target.value;
+              setDurationInput(raw);
+              const seconds = Number(raw);
+              if (raw.trim() && Number.isFinite(seconds) && seconds > 0) {
+                const next = Math.max(1, Math.round(seconds * 1000));
+                setDuration(next);
+                setRemaining(next);
+              }
           }}
           className="mt-2 w-full border p-3 tabular-nums"
         />
@@ -79,7 +85,7 @@ export function TimePage() {
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => setTimerRunning(!timerRunning)}
-            disabled={remaining === 0}
+            disabled={remaining === 0 || !Number.isFinite(Number(durationInput)) || Number(durationInput) <= 0}
             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
           >
             {timerRunning ? <Pause size={16} /> : <Play size={16} />}

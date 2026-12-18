@@ -2,7 +2,17 @@ import { useState } from "react";
 import { DownloadCloud, RefreshCw } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.0.2";
+
+function compareVersions(left: string, right: string) {
+  const leftParts = left.split(".").map(Number);
+  const rightParts = right.split(".").map(Number);
+  for (let index = 0; index < Math.max(leftParts.length, rightParts.length); index += 1) {
+    const difference = (leftParts[index] || 0) - (rightParts[index] || 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
 
 export function AboutPage() {
   const [state, setState] = useState("idle");
@@ -16,7 +26,7 @@ export function AboutPage() {
       const data: { version?: string } = await response.json();
       if (!data.version) throw new Error("Version is missing");
       setLatest(data.version);
-      setState(data.version !== APP_VERSION ? "available" : "current");
+      setState(compareVersions(data.version, APP_VERSION) > 0 ? "available" : "current");
     } catch {
       setState("error");
     }

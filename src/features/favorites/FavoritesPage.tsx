@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Heart, Plus, ArrowUpRight, Calculator, QrCode, FileText, CheckSquare, LockKeyhole, Type, ArrowRight, Clock } from "lucide-react";
+import { Heart, Plus, ArrowUpRight, Calculator, QrCode, FileText, CheckSquare, LockKeyhole, Type, ArrowRight, Clock, Braces } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
@@ -11,6 +11,7 @@ const tools = [
   { id: "calculator", name: "Calculator", icon: Calculator, color: "bg-violet-50 text-violet-600" },
   { id: "password", name: "Password Generator", icon: LockKeyhole, color: "bg-rose-50 text-rose-600" },
   { id: "text", name: "Text Tools", icon: Type, color: "bg-cyan-50 text-cyan-600" },
+  { id: "json", name: "JSON Formatter", icon: Braces, color: "bg-fuchsia-50 text-fuchsia-600" },
   { id: "converter", name: "Unit Converter", icon: ArrowRight, color: "bg-orange-50 text-orange-600" },
   { id: "time", name: "Time Tools", icon: Clock, color: "bg-indigo-50 text-indigo-600" },
 ];

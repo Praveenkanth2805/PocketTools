@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { MobileNav } from "./MobileNav";
 
 type PageLayoutProps = {
   children: ReactNode;
@@ -11,7 +12,7 @@ export function PageLayout({ children, title }: PageLayoutProps) {
   const navigate = useNavigate();
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-5 text-slate-900 sm:px-8 sm:py-9">
+    <main className="min-h-[100dvh] bg-slate-50 px-4 pb-28 pt-5 text-slate-900 sm:px-8 sm:pb-9 sm:pt-9">
       <div className="mx-auto max-w-3xl">
         <header className="mb-7">
           <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-2 py-2 shadow-sm sm:px-3">
@@ -37,6 +38,7 @@ export function PageLayout({ children, title }: PageLayoutProps) {
 
         {children}
       </div>
+      <MobileNav />
     </main>
   );
 }

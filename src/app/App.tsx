@@ -15,7 +15,9 @@ import {
   Type,
   ArrowRight,
   ArrowUpRight,
+  Braces,
 } from "lucide-react";
+import { MobileNav } from "../components/layout/MobileNav";
 
 const tools = [
   {
@@ -61,6 +63,13 @@ const tools = [
     color: "bg-cyan-50 text-cyan-600",
   },
   {
+    id: "json",
+    name: "JSON Formatter",
+    description: "Format, minify and validate JSON safely.",
+    icon: Braces,
+    color: "bg-fuchsia-50 text-fuchsia-600",
+  },
+  {
     id: "converter",
     name: "Unit Converter",
     description: "Convert units quickly and accurately.",
@@ -96,33 +105,32 @@ export function App() {
     <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a]">
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/tools/about")}
+              aria-label="About and updates"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100"
+            >
             <img
               src="/icon/pockettools.svg"
               alt="PocketTools"
-              className="h-10 w-10 rounded-xl bg-blue-600 p-1 object-contain shadow-sm"
+                className="h-10 w-10 rounded-xl object-contain shadow-sm"
             />
-            <div>
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white"><Settings size={11} /></span>
+            </button>
+            <Link to="/" className="min-w-0">
               <h1 className="text-lg font-bold tracking-tight text-slate-900">
                 PocketTools
               </h1>
               <p className="hidden text-xs text-slate-500 sm:block">
                 Everyday tools, one place
               </p>
-            </div>
-          </Link>
-
-          <button
-            onClick={() => navigate("/tools/about")}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-600 text-white transition hover:bg-blue-700"
-            aria-label="About and updates"
-          >
-            <Settings size={19} />
-          </button>
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pt-12 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
         <section className="mx-auto mb-10 max-w-3xl text-center">
           <div className="mb-5 hidden items-center justify-center sm:flex">
             <span className="rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
@@ -156,7 +164,7 @@ export function App() {
           </div>
         </section>
 
-        <nav aria-label="Quick links" className="mb-8 flex gap-3">
+        <nav aria-label="Quick links" className="mb-8 hidden gap-3 sm:flex">
           <Link to="/tools/favorites" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><Heart size={17} />Favorites</Link>
           <Link to="/tools/history" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><History size={17} />History</Link>
         </nav>
@@ -250,6 +258,7 @@ export function App() {
           © {new Date().getFullYear()} PocketTools. Built for everyday use.
         </div>
       </footer>
+      <MobileNav />
     </div>
   );
 }

@@ -1,21 +1,22 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { PageLayout } from "../../components/layout/PageLayout";
 import { Panel } from "../../components/layout/Panel";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
 
-import { QRTools } from "../qr-tools/QRTools";
-import { NotesPage } from "../notes/NotesPage";
-import { TodoPage } from "../todo/TodoPage";
-import { CalculatorPage } from "../calculator/CalculatorPage";
-import { PasswordPage } from "../password/PasswordPage";
-import { TextPage } from "../text-tools/TextPage";
-import { ConverterPage } from "../converter/ConverterPage";
-import { TimePage } from "../time-tools/TimePage";
-import { FavoritesPage } from "../favorites/FavoritesPage";
-import { HistoryPage } from "../history/HistoryPage";
-import { SettingsPage } from "../settings/SettingsPage";
-import { AboutPage } from "../settings/AboutPage";
+const QRTools = lazy(() => import("../qr-tools/QRTools").then((module) => ({ default: module.QRTools })));
+const NotesPage = lazy(() => import("../notes/NotesPage").then((module) => ({ default: module.NotesPage })));
+const TodoPage = lazy(() => import("../todo/TodoPage").then((module) => ({ default: module.TodoPage })));
+const CalculatorPage = lazy(() => import("../calculator/CalculatorPage").then((module) => ({ default: module.CalculatorPage })));
+const PasswordPage = lazy(() => import("../password/PasswordPage").then((module) => ({ default: module.PasswordPage })));
+const TextPage = lazy(() => import("../text-tools/TextPage").then((module) => ({ default: module.TextPage })));
+const ConverterPage = lazy(() => import("../converter/ConverterPage").then((module) => ({ default: module.ConverterPage })));
+const TimePage = lazy(() => import("../time-tools/TimePage").then((module) => ({ default: module.TimePage })));
+const FavoritesPage = lazy(() => import("../favorites/FavoritesPage").then((module) => ({ default: module.FavoritesPage })));
+const HistoryPage = lazy(() => import("../history/HistoryPage").then((module) => ({ default: module.HistoryPage })));
+const SettingsPage = lazy(() => import("../settings/SettingsPage").then((module) => ({ default: module.SettingsPage })));
+const AboutPage = lazy(() => import("../settings/AboutPage").then((module) => ({ default: module.AboutPage })));
+const JsonPage = lazy(() => import("../json-tools/JsonPage").then((module) => ({ default: module.JsonPage })));
 
 const tools: Record<string, { title: string; component: React.ReactNode }> = {
   qr: { title: "QR Tools", component: <QRTools /> },
@@ -24,6 +25,7 @@ const tools: Record<string, { title: string; component: React.ReactNode }> = {
   calculator: { title: "Calculator", component: <CalculatorPage /> },
   password: { title: "Password Generator", component: <PasswordPage /> },
   text: { title: "Text Tools", component: <TextPage /> },
+  json: { title: "JSON Formatter", component: <JsonPage /> },
   converter: { title: "Unit Converter", component: <ConverterPage /> },
   time: { title: "Time Tools", component: <TimePage /> },
   favorites: { title: "Favorites", component: <FavoritesPage /> },
@@ -58,7 +60,9 @@ export function ToolPage() {
 
   return (
     <PageLayout title={tool.title}>
-      {tool.component}
+      <Suspense fallback={<Panel><p className="py-8 text-center text-sm text-slate-500" role="status">Loading tool…</p></Panel>}>
+        {tool.component}
+      </Suspense>
     </PageLayout>
   );
 }

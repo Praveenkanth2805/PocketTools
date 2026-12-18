@@ -25,6 +25,7 @@ export function CalculatorPage() {
 
   const press = (key: string) => {
     if (/^\d$/.test(key)) {
+      if (waiting && previous === null && !operator) setExpression("");
       setDisplay((current) => waiting || current === "0" || current === "Error" ? key : current.length < 16 ? current + key : current);
       setWaiting(false);
       return;
@@ -43,13 +44,19 @@ export function CalculatorPage() {
     if (key === "%") { setDisplay(clean(Number(display) / 100)); return; }
 
     if (["+", "-", "*", "/"].includes(key)) {
+      if (display === "Error") { clear(); return; }
       const nextOperator = key as Operator;
       const current = Number(display);
       if (previous !== null && operator && !waiting) {
         const result = calculate(previous, current, operator);
-        setDisplay(clean(result)); setPrevious(result); setExpression(`${clean(result)} ${labels[nextOperator]}`);
+        setDisplay(clean(result));
+        setPrevious(result);
+        setExpression(`${expression} ${display} ${labels[nextOperator]}`.trim());
+      } else if (waiting && operator) {
+        setExpression((currentExpression) => currentExpression.replace(/[+\u2212\u00d7\u00f7]\s*$/, labels[nextOperator]));
       } else {
-        setPrevious(current); setExpression(`${display} ${labels[nextOperator]}`);
+        setPrevious(current);
+        setExpression(`${display} ${labels[nextOperator]}`);
       }
       setOperator(nextOperator); setWaiting(true);
       return;
@@ -57,7 +64,7 @@ export function CalculatorPage() {
     if (key === "=") {
       if (previous === null || !operator) return;
       const result = calculate(previous, Number(display), operator);
-      setExpression(`${clean(previous)} ${labels[operator]} ${display} =`);
+      setExpression(`${expression} ${display} =`.trim());
       setDisplay(clean(result)); setPrevious(null); setOperator(null); setWaiting(true);
     }
   };
@@ -77,18 +84,18 @@ export function CalculatorPage() {
 
   const keys = ["AC", "backspace", "%", "/", "7", "8", "9", "*", "4", "5", "6", "-", "1", "2", "3", "+", "sign", "0", ".", "="];
   return (
-    <div className="mx-auto max-w-md space-y-4">
+    <div className="mx-auto max-w-md">
       <Panel>
-        <div className="mb-4 min-h-32 rounded-2xl bg-slate-950 px-5 py-4 text-right text-white">
-          <p className="h-6 truncate text-sm text-slate-400" aria-live="polite">{expression || "PocketTools Calculator"}</p>
-          <p className="mt-3 overflow-x-auto text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl" aria-live="polite">{display}</p>
+        <div className="mb-4 rounded-[1.75rem] bg-slate-950 px-5 py-5 text-right text-white shadow-inner sm:px-6 sm:py-6">
+          <p className="min-h-7 overflow-x-auto whitespace-nowrap text-sm tabular-nums text-slate-400" aria-live="polite">{expression || "Ready"}</p>
+          <p className="mt-3 min-h-14 overflow-x-auto whitespace-nowrap text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl" aria-live="polite">{display}</p>
         </div>
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {keys.map((key) => {
             const isOperator = ["/", "*", "-", "+", "="].includes(key);
             const isUtility = ["AC", "backspace", "%", "sign"].includes(key);
             return <button key={key} type="button" onClick={() => press(key)} aria-label={key === "backspace" ? "Backspace" : labels[key] || key}
-              className={`min-h-14 rounded-2xl text-lg font-semibold transition active:scale-[.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 ${isOperator ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700" : isUtility ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100" : "bg-slate-100 text-slate-800 hover:bg-slate-200"} ${key === "0" ? "col-span-2" : ""}`}>
+              className={`min-h-[clamp(3.5rem,13vw,4.5rem)] touch-manipulation rounded-2xl text-xl font-semibold transition active:scale-[.96] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 sm:rounded-[1.35rem] ${isOperator ? "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700" : isUtility ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100" : "bg-slate-100 text-slate-800 hover:bg-slate-200"} ${key === "0" ? "col-span-2" : ""}`}>
               {key === "backspace" ? <Delete size={20} className="mx-auto" /> : labels[key] || key}
             </button>;
           })}
