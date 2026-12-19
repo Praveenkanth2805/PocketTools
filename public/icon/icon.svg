@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  
+  <rect width="64" height="64" rx="16" fill="#4F46E5" />
+
+  
+  <path d="M25.5 16v-2a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5v2" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round" />
+
+  
+  <path d="M13 20a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v10a9 9 0 0 1-9 9H22a9 9 0 0 1-9-9V20Z" fill="white" />
+
+  
+  <path d="M13 23.5c5 4.5 12 6.5 19 6.5s14-2 19-6.5" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" />
+
+  
+  <circle cx="32" cy="24" r="2.6" fill="#4F46E5" />
+
+  
+  <text x="32" y="50" text-anchor="middle" fill="white" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.2">Pocket</text>
+  <text x="32" y="59" text-anchor="middle" fill="#C7D2FE" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6">TOOLS</text>
+</svg>
