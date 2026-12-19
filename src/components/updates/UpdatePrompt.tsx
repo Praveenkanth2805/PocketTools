@@ -59,11 +59,11 @@ export function UpdatePrompt() {
     }
   };
 
-  const handleApkDownload = async () => {
-    if (!apkUpdate) return;
+const handleApkDownload = async () => {
+  if (!apkUpdate) return;
 
-    await Browser.open({ url: apkUpdate.releaseUrl });
-  };
+  await Browser.open({ url: apkUpdate.downloadUrl });
+};
 
   if (!visible) return null;
 
@@ -112,7 +112,7 @@ export function UpdatePrompt() {
             {apkUpdate && (
               <button
                 onClick={handleApkDownload}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 active:bg-blue-800"
               >
                 <Smartphone size={17} />
                 Download APK {apkUpdate.version}

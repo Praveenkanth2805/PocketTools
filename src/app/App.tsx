@@ -19,7 +19,7 @@ import {
 import { MobileNav } from "../components/layout/MobileNav";
 import { UpdatePrompt } from "../components/updates/UpdatePrompt";
 
-const APP_VERSION = "1.0.6";
+import { APP_VERSION } from "../config/app";
 
 function compareVersions(left: string, right: string) {
   const a = left.split(".").map(Number);
