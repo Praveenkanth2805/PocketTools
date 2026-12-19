@@ -25,7 +25,7 @@ export function PageLayout({ children, title }: PageLayoutProps) {
             </button>
 
             <button onClick={() => navigate("/")} aria-label="PocketTools home" className="rounded-xl p-1.5 transition hover:bg-slate-100">
-              <img src="/icon/pockettools.svg" alt="PocketTools" className="h-8 w-8 rounded-lg" />
+              <img src="/icon/image.png" alt="PocketTools" className="h-8 w-8 rounded-lg" />
             </button>
           </div>
 

@@ -100,7 +100,7 @@ export function AboutPage() {
       <Panel>
         <div className="flex items-center gap-3 sm:gap-4">
           <img
-            src="/icon/pockettools.svg"
+            src="/icon/image.png"
             alt="PocketTools"
             className="h-12 w-12 rounded-xl object-cover sm:h-16 sm:w-16 sm:rounded-2xl"
           />

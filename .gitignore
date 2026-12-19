@@ -38,3 +38,6 @@ android/.gradle/
 android/app/build/
 ios/Pods/
 ios/build/
+
+# Android release signing
+*.jks

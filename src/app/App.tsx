@@ -158,7 +158,7 @@ export function App() {
               className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 sm:h-11 sm:w-11"
             >
               <img
-                src="/icon/pockettools.svg"
+                src="/icon/image.png"
                 alt="PocketTools"
                 className="h-9 w-9 rounded-xl object-contain shadow-sm sm:h-10 sm:w-10"
               />
@@ -325,7 +325,7 @@ export function App() {
 
             <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 lg:flex">
               <img
-                src="/icon/pockettools.svg"
+                src="/icon/image.png"
                 alt=""
                 className="h-16 w-16 rounded-2xl object-cover"
               />
