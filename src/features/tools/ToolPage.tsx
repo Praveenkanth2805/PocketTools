@@ -43,11 +43,20 @@ export function ToolPage() {
       return;
     }
 
-    const history = getSaved<string[]>(STORAGE_KEYS.history, []);
-    save(
-      STORAGE_KEYS.history,
-      [tool.title, ...history.filter((item) => item !== tool.title)].slice(0, 50)
-    );
+const history = getSaved<(string | { value: string; timestamp: number })[]>(
+  STORAGE_KEYS.history,
+  []
+);
+
+save(
+  STORAGE_KEYS.history,
+  [
+    { value: tool.title, timestamp: Date.now() },
+    ...history.filter(
+      (item) => (typeof item === "string" ? item : item.value) !== tool.title
+    ),
+  ].slice(0, 50)
+);
   }, [toolId, tool]);
 
   if (!tool) {
