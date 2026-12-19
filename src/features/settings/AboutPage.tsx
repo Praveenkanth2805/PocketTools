@@ -9,7 +9,7 @@ import {
   type OtaUpdateInfo,
 } from "../../services/updates/ota-update.service";
 
-const APP_VERSION = "1.0.4";
+const APP_VERSION = "1.0.5";
 
 type UpdateState =
   | "idle"

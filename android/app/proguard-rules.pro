@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Preserve AndroidX WorkManager classes used through reflection.
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl$* { *; }
+-keep class androidx.work.impl.WorkManagerInitializer { *; }
+-keep class androidx.work.WorkManagerInitializer { *; }
