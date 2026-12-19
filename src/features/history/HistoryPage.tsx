@@ -78,7 +78,7 @@ export function HistoryPage() {
             className="flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 active:scale-95"
           >
             <Trash2 size={14} />
-            Clear
+            Clear All
           </button>
         )}
       </div>
