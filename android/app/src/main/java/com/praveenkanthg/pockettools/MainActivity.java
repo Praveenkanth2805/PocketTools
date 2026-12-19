@@ -1,4 +1,4 @@
-﻿package com.praveenkanthg.pockettools;
+package com.praveenkanthg.pockettools;
 
 import com.getcapacitor.BridgeActivity;
 
