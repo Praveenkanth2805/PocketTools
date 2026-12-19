@@ -19,7 +19,7 @@ import {
 import { MobileNav } from "../components/layout/MobileNav";
 import { UpdatePrompt } from "../components/updates/UpdatePrompt";
 
-const APP_VERSION = "1.0.5";
+const APP_VERSION = "1.0.6";
 
 function compareVersions(left: string, right: string) {
   const a = left.split(".").map(Number);
@@ -150,7 +150,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a]">
-      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between px-3 sm:h-[68px] sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <button
