@@ -1,7 +1,7 @@
 {
   "name": "pockettools",
   "private": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@capgo/capacitor-updater": "^9.1.4",
     "@zxing/browser": "^0.1.5",

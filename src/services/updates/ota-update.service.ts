@@ -1,4 +1,6 @@
-﻿import { Capacitor } from "@capacitor/core";
+﻿
+import { App as CapacitorApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 import { CapacitorUpdater } from "@capgo/capacitor-updater";
 
 const GITHUB_RELEASES_URL =
@@ -26,9 +28,43 @@ export interface OtaUpdateInfo {
   notes: string;
 }
 
+export interface ApkUpdateInfo {
+  version: string;
+  downloadUrl: string;
+  releaseUrl: string;
+  notes: string;
+}
+
 function getOtaBuildNumber(version: string): number {
   const match = version.match(/^ota-(\d+)$/i);
   return match ? Number(match[1]) : 0;
+}
+
+function compareVersions(left: string, right: string): number {
+  const a = left.split(".").map(Number);
+  const b = right.split(".").map(Number);
+
+  for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
+    const difference = (a[i] || 0) - (b[i] || 0);
+    if (difference !== 0) return difference;
+  }
+
+  return 0;
+}
+
+async function getGitHubReleases(): Promise<GitHubRelease[]> {
+  const response = await fetch(GITHUB_RELEASES_URL, {
+    headers: {
+      Accept: "application/vnd.github+json",
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`GitHub release check failed: ${response.status}`);
+  }
+
+  return response.json();
 }
 
 export async function checkForOtaUpdate(): Promise<OtaUpdateInfo | null> {
@@ -36,21 +72,10 @@ export async function checkForOtaUpdate(): Promise<OtaUpdateInfo | null> {
     return null;
   }
 
-  const [current, response] = await Promise.all([
+  const [current, releases] = await Promise.all([
     CapacitorUpdater.current(),
-    fetch(GITHUB_RELEASES_URL, {
-      headers: {
-        Accept: "application/vnd.github+json",
-      },
-      cache: "no-store",
-    }),
+    getGitHubReleases(),
   ]);
-
-  if (!response.ok) {
-    throw new Error(`GitHub release check failed: ${response.status}`);
-  }
-
-  const releases: GitHubRelease[] = await response.json();
 
   const latest = releases
     .filter(
@@ -64,14 +89,12 @@ export async function checkForOtaUpdate(): Promise<OtaUpdateInfo | null> {
         getOtaBuildNumber(b.tag_name) - getOtaBuildNumber(a.tag_name)
     )[0];
 
-  if (!latest) {
-    return null;
-  }
+  if (!latest) return null;
 
-  const latestBuild = getOtaBuildNumber(latest.tag_name);
-  const currentBuild = getOtaBuildNumber(current.bundle.version);
-
-  if (latestBuild <= currentBuild) {
+  if (
+    getOtaBuildNumber(latest.tag_name) <=
+    getOtaBuildNumber(current.bundle.version)
+  ) {
     return null;
   }
 
@@ -87,6 +110,56 @@ export async function checkForOtaUpdate(): Promise<OtaUpdateInfo | null> {
 
   return {
     version: latest.tag_name,
+    downloadUrl: asset.browser_download_url,
+    releaseUrl: latest.html_url,
+    notes: latest.body ?? "",
+  };
+}
+
+export async function checkForApkUpdate(): Promise<ApkUpdateInfo | null> {
+  if (!Capacitor.isNativePlatform()) {
+    return null;
+  }
+
+  const [appInfo, releases] = await Promise.all([
+    CapacitorApp.getInfo(),
+    getGitHubReleases(),
+  ]);
+
+  const latest = releases
+    .filter(
+      (release) =>
+        !release.draft &&
+        !release.prerelease &&
+        /^v\d+\.\d+\.\d+$/i.test(release.tag_name)
+    )
+    .sort((a, b) =>
+      compareVersions(
+        b.tag_name.slice(1),
+        a.tag_name.slice(1)
+      )
+    )[0];
+
+  if (!latest) return null;
+
+  const latestVersion = latest.tag_name.slice(1);
+
+  if (compareVersions(latestVersion, appInfo.version) <= 0) {
+    return null;
+  }
+
+  const asset = latest.assets.find(
+    (item) =>
+      item.name.toLowerCase().endsWith(".apk") &&
+      item.state === "uploaded"
+  );
+
+  if (!asset) {
+    throw new Error("APK asset is missing from the latest release.");
+  }
+
+  return {
+    version: latestVersion,
     downloadUrl: asset.browser_download_url,
     releaseUrl: latest.html_url,
     notes: latest.body ?? "",

@@ -17,8 +17,9 @@ import {
   Receipt,
 } from "lucide-react";
 import { MobileNav } from "../components/layout/MobileNav";
+import { UpdatePrompt } from "../components/updates/UpdatePrompt";
 
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.0.4";
 
 function compareVersions(left: string, right: string) {
   const a = left.split(".").map(Number);
@@ -336,10 +337,11 @@ export function App() {
 
       <footer className="hidden border-t border-slate-200 bg-white sm:block">
         <div className="mx-auto max-w-7xl px-6 py-6 text-center text-sm text-slate-400">
-          © {new Date().getFullYear()} PocketTools. Built for everyday use.
+          Â© {new Date().getFullYear()} PocketTools. Built for everyday use.
         </div>
       </footer>
 
+      <UpdatePrompt />
       <MobileNav />
     </div>
   );

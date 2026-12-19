@@ -1,4 +1,4 @@
-
+﻿import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { CapacitorUpdater } from "@capgo/capacitor-updater";
 import { StrictMode } from "react";
@@ -11,6 +11,19 @@ import "./styles/index.css";
 
 if (Capacitor.isNativePlatform()) {
   void CapacitorUpdater.notifyAppReady().catch(() => {});
+
+  void CapacitorApp.addListener("backButton", () => {
+    const historyIndex = window.history.state?.idx;
+    const currentPath = router.state.location.pathname;
+
+    if (typeof historyIndex === "number" && historyIndex > 0) {
+      void router.navigate(-1);
+    } else if (currentPath !== "/") {
+      void router.navigate("/", { replace: true });
+    } else {
+      void CapacitorApp.exitApp();
+    }
+  }).catch(() => {});
 }
 
 const rootElement = document.getElementById("root");
