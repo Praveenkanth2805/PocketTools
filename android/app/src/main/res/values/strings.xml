@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PocketTools</string>
+    <string name="title_activity_main">PocketTools</string>
+    <string name="package_name">com.praveenkanthg.pockettools</string>
+    <string name="custom_url_scheme">com.praveenkanthg.pockettools</string>
+</resources>
