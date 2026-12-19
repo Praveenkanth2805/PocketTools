@@ -103,23 +103,26 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a]">
-      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between px-3 sm:h-[68px] sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => navigate("/tools/about")}
               aria-label="About and updates"
-              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100"
+              className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 sm:h-11 sm:w-11"
             >
-            <img
-              src="/icon/pockettools.svg"
-              alt="PocketTools"
-                className="h-10 w-10 rounded-xl object-contain shadow-sm"
-            />
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white"><Settings size={11} /></span>
+              <img
+                src="/icon/pockettools.svg"
+                alt="PocketTools"
+                className="h-9 w-9 rounded-xl object-contain shadow-sm sm:h-10 sm:w-10"
+              />
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white">
+                <Settings size={11} />
+              </span>
             </button>
+
             <Link to="/" className="min-w-0">
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">
+              <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                 PocketTools
               </h1>
               <p className="hidden text-xs text-slate-500 sm:block">
@@ -130,8 +133,8 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
-        <section className="mx-auto mb-10 max-w-3xl text-center">
+      <main className="mx-auto max-w-7xl px-3 pb-24 pt-4 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
+        <section className="mx-auto mb-7 max-w-3xl text-center sm:mb-10">
           <div className="mb-5 hidden items-center justify-center sm:flex">
             <span className="rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
               Simple tools. Everyday productivity.
@@ -151,31 +154,46 @@ export function App() {
 
           <div className="relative mx-auto mt-0 w-full max-w-xl sm:mt-8">
             <Search
-              size={19}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+              size={18}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 sm:left-4 sm:size-[19px]"
             />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search for a tool..."
-              className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 sm:h-14 sm:rounded-2xl sm:shadow-sm"
+              placeholder="Search tools..."
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 sm:h-14 sm:rounded-2xl sm:pl-11 sm:text-base sm:shadow-sm"
             />
           </div>
         </section>
 
-        <nav aria-label="Quick links" className="mb-8 hidden gap-3 sm:flex">
-          <Link to="/tools/favorites" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><Heart size={17} />Favorites</Link>
-          <Link to="/tools/history" className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"><History size={17} />History</Link>
+        <nav
+          aria-label="Quick links"
+          className="mb-8 hidden gap-3 sm:flex"
+        >
+          <Link
+            to="/tools/favorites"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"
+          >
+            <Heart size={17} />
+            Favorites
+          </Link>
+          <Link
+            to="/tools/history"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"
+          >
+            <History size={17} />
+            History
+          </Link>
         </nav>
 
         <section>
-          <div className="mb-4 flex items-center justify-between sm:mb-6">
+          <div className="mb-3 flex items-center justify-between sm:mb-6">
             <div>
               <p className="hidden text-sm font-medium text-indigo-600 sm:block">
                 EXPLORE
               </p>
-              <h3 className="text-lg font-bold text-slate-900 sm:mt-1 sm:text-2xl">
+              <h3 className="text-base font-bold text-slate-900 sm:mt-1 sm:text-2xl">
                 All tools
               </h3>
             </div>
@@ -186,7 +204,7 @@ export function App() {
           </div>
 
           {filteredTools.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {filteredTools.map((tool) => {
                 const Icon = tool.icon;
 
@@ -194,23 +212,36 @@ export function App() {
                   <Link
                     key={tool.id}
                     to={`/tools/${tool.id}`}
-                    className="group flex min-h-[112px] flex-col rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/50 sm:min-h-[190px] sm:rounded-2xl sm:p-6"
+                    className="group flex min-h-[105px] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-3 text-center shadow-sm transition active:scale-[0.97] hover:border-indigo-200 sm:min-h-[190px] sm:items-stretch sm:justify-start sm:rounded-2xl sm:p-6 sm:text-left sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-indigo-100/50"
                   >
-                    <div className="mb-3 flex items-center justify-between sm:mb-5">
+                    <div className="mb-2 flex w-full items-center justify-center sm:mb-5 sm:justify-between">
                       <div
-                        className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl ${tool.color}`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl ${tool.color}`}
                       >
                         <Icon size={21} strokeWidth={2} />
                       </div>
 
                       <ArrowUpRight
                         size={18}
-                        className="text-slate-300 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-indigo-500"
+                        className="hidden text-slate-300 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-indigo-500 sm:block"
                       />
                     </div>
 
-                    <h4 className="text-sm font-bold leading-snug text-slate-800 sm:text-base">
-                      {tool.name}
+                    <h4 className="text-[11px] font-bold leading-tight text-slate-800 sm:text-base">
+                      <span className="sm:hidden">
+                        {tool.id === "password"
+                          ? "Password"
+                          : tool.id === "bill-splitter"
+                            ? "Bill Split"
+                            : tool.id === "converter"
+                              ? "Converter"
+                              : tool.id === "calculator"
+                                ? "Calculator"
+                                : tool.id === "todo"
+                                  ? "To-do List"
+                                  : tool.name}
+                      </span>
+                      <span className="hidden sm:inline">{tool.name}</span>
                     </h4>
 
                     <p className="mt-2 hidden text-sm leading-6 text-slate-500 sm:block">
@@ -247,7 +278,11 @@ export function App() {
             </div>
 
             <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 lg:flex">
-              <img src="/icon/pockettools.svg" alt="" className="h-16 w-16 rounded-2xl object-cover" />
+              <img
+                src="/icon/pockettools.svg"
+                alt=""
+                className="h-16 w-16 rounded-2xl object-cover"
+              />
             </div>
           </div>
         </section>
@@ -258,6 +293,7 @@ export function App() {
           © {new Date().getFullYear()} PocketTools. Built for everyday use.
         </div>
       </footer>
+
       <MobileNav />
     </div>
   );
