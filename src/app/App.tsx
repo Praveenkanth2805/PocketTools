@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Calculator,
@@ -9,7 +9,6 @@ import {
   LockKeyhole,
   QrCode,
   Search,
-  Settings,
   Heart,
   History,
   Type,
@@ -18,6 +17,20 @@ import {
   Receipt,
 } from "lucide-react";
 import { MobileNav } from "../components/layout/MobileNav";
+
+const APP_VERSION = "1.0.3";
+
+function compareVersions(left: string, right: string) {
+  const a = left.split(".").map(Number);
+  const b = right.split(".").map(Number);
+
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const difference = (a[i] || 0) - (b[i] || 0);
+    if (difference !== 0) return difference;
+  }
+
+  return 0;
+}
 
 const tools = [
   {
@@ -87,7 +100,40 @@ const tools = [
 
 export function App() {
   const [search, setSearch] = useState("");
+  const [updateAvailable, setUpdateAvailable] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+
+    const checkUpdate = async () => {
+      try {
+        const response = await fetch(`/version.json?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const data: { version?: string } = await response.json();
+
+        if (
+          active &&
+          data.version &&
+          compareVersions(data.version, APP_VERSION) > 0
+        ) {
+          setUpdateAvailable(true);
+        }
+      } catch {
+        // Keep the update indicator hidden if the check fails.
+      }
+    };
+
+    checkUpdate();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredTools = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -116,9 +162,9 @@ export function App() {
                 alt="PocketTools"
                 className="h-9 w-9 rounded-xl object-contain shadow-sm sm:h-10 sm:w-10"
               />
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white">
-                <Settings size={11} />
-              </span>
+              {updateAvailable && (
+                <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
+              )}
             </button>
 
             <Link to="/" className="min-w-0">
