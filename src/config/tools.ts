@@ -25,8 +25,9 @@ export interface ToolDefinition {
 export const TOOLS: ToolDefinition[] = [
   {
     id: "qr",
-    name: "QR Tools",
-    description: "Create and scan QR codes easily.",
+    name: "QR & Barcode",
+    shortName: "QR / Bar",
+    description: "Create and scan QR codes and barcodes.",
     icon: QrCode,
     color: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300",
   },

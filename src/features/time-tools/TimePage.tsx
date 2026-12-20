@@ -63,6 +63,7 @@ export function TimePage() {
 
         <input
           type="number"
+          inputMode="decimal"
           min="0.001"
           step="0.001"
           value={durationInput}

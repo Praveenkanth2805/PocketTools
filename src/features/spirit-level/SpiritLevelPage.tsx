@@ -297,7 +297,7 @@ export function SpiritLevelPage() {
         <div className="flex flex-col items-center justify-center py-4">
           {mode === "surface" && (
             <div
-              className={`relative flex h-60 w-60 items-center justify-center rounded-full border-4 transition-colors sm:h-68 sm:w-68 ${
+              className={`relative flex aspect-square w-56 max-w-full items-center justify-center rounded-full border-4 transition-colors sm:w-68 ${
                 isLevel
                   ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-500/15"
                   : "border-slate-300 bg-slate-100/80 dark:border-slate-700 dark:bg-slate-800/80"

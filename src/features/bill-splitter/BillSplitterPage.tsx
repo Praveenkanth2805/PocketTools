@@ -26,8 +26,21 @@ export function BillSplitterPage() {
   }).format(value);
 
   const copySplit = async () => {
+    const text = `Bill total: ${formatMoney(total)}\n${people} people: ${formatMoney(perPerson)} each (includes ${tip}% tip)`;
     try {
-      await navigator.clipboard.writeText(`Bill total: ${formatMoney(total)}\n${people} people: ${formatMoney(perPerson)} each (includes ${tip}% tip)`);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        area.remove();
+        if (!ok) throw new Error("Copy failed");
+      }
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {

@@ -85,6 +85,7 @@ export function ConverterPage() {
 
       <input
         type="number"
+        inputMode="decimal"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         className="mb-4 w-full border p-3 text-lg font-semibold tabular-nums"
@@ -102,7 +103,17 @@ export function ConverterPage() {
           ))}
         </select>
 
-        <ArrowLeftRight size={17} className="text-slate-400" />
+        <button
+          type="button"
+          onClick={() => {
+            setFrom(to);
+            setTo(from);
+          }}
+          aria-label="Swap units"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-indigo-600"
+        >
+          <ArrowLeftRight size={17} />
+        </button>
 
         <select
           value={to}

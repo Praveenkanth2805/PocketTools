@@ -81,7 +81,7 @@ const CompassPage = lazy(() =>
 );
 
 const tools: Record<string, { title: string; component: React.ReactNode }> = {
-  qr: { title: "QR Tools", component: <QRTools /> },
+  qr: { title: "QR & Barcode", component: <QRTools /> },
   notes: { title: "Notes", component: <NotesPage /> },
   todo: { title: "To-do List", component: <TodoPage /> },
   calculator: { title: "Calculator", component: <CalculatorPage /> },

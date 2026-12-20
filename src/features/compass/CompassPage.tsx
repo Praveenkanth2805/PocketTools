@@ -270,7 +270,7 @@ export function CompassPage() {
             <div className="h-0 w-0 border-x-[8px] border-t-[12px] border-x-transparent border-t-rose-500" />
           </div>
 
-          <div className="relative h-64 w-64 sm:h-72 sm:w-72">
+          <div className="relative aspect-square w-56 max-w-full sm:w-72">
             <svg
               viewBox="0 0 260 260"
               className="h-full w-full"

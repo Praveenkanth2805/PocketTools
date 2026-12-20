@@ -31,12 +31,12 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a] dark:bg-[#0b1120] dark:text-slate-100">
-      <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-3 sm:h-[72px] sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 sm:gap-3.5">
             <button
               onClick={() => navigate("/tools/about")}
-              aria-label="About and updates"
+              aria-label="About PocketTools"
               className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 dark:focus-visible:ring-indigo-900 sm:h-12 sm:w-12"
             >
               <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-white! shadow-sm ring-1 ring-slate-200/70 dark:ring-slate-700">
@@ -46,12 +46,6 @@ export function App() {
                   className="h-full w-full scale-[1.32] object-contain"
                 />
               </span>
-              {hasUpdate && (
-                <span
-                  aria-label="Update available"
-                  className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-red-500 dark:border-slate-900"
-                />
-              )}
             </button>
 
             <Link to="/" className="min-w-0">

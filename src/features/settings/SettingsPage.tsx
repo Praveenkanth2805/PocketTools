@@ -15,7 +15,6 @@ import { useUpdates } from "../../app/updates";
 import { Panel } from "../../components/layout/Panel";
 import { APP_VERSION } from "../../config/app";
 import { STORAGE_KEYS } from "../../services/storage/local-storage";
-import type { ThemeMode } from "../../app/theme";
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -71,25 +70,15 @@ export function SettingsPage() {
           </div>
         </div>
 
-        <label
-          htmlFor="theme-select"
-          className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-        >
+        <p className="mb-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
           Theme
-        </label>
+        </p>
 
-        <select
-          id="theme-select"
-          value={theme}
-          onChange={(e) => setTheme(e.target.value as ThemeMode)}
-          className="w-full border p-3 text-sm"
+        <div
+          className="grid grid-cols-3 gap-2"
+          role="group"
+          aria-label="Theme selection"
         >
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-
-        <div className="mt-3 grid grid-cols-3 gap-2">
           {(
             [
               { value: "system", label: "System" },
@@ -102,7 +91,7 @@ export function SettingsPage() {
               type="button"
               onClick={() => setTheme(option.value)}
               aria-pressed={theme === option.value}
-              className={`min-h-10 rounded-xl border text-xs font-semibold transition sm:text-sm ${
+              className={`min-h-11 rounded-xl border text-xs font-semibold transition sm:text-sm ${
                 theme === option.value
                   ? "border-indigo-600 bg-indigo-600 text-white"
                   : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"

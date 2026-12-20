@@ -269,7 +269,7 @@ export function NotesPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="note-editor-title"
-            className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"
           >
             <div className="mb-5 flex items-center justify-between">
               <div>
