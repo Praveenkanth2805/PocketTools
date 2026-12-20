@@ -1,200 +1,103 @@
-
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  Calculator,
-  CheckSquare,
-  Clock,
-  FileText,
-  LockKeyhole,
-  QrCode,
-  Search,
+  ArrowUpRight,
   Heart,
   History,
-  Type,
-  ArrowRight,
-  ArrowUpRight,
-  Receipt,
+  Search,
+  Settings,
 } from "lucide-react";
+import { useUpdates } from "./updates";
 import { MobileNav } from "../components/layout/MobileNav";
 import { UpdatePrompt } from "../components/updates/UpdatePrompt";
-
-import { APP_VERSION } from "../config/app";
-
-function compareVersions(left: string, right: string) {
-  const a = left.split(".").map(Number);
-  const b = right.split(".").map(Number);
-
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    const difference = (a[i] || 0) - (b[i] || 0);
-    if (difference !== 0) return difference;
-  }
-
-  return 0;
-}
-
-const tools = [
-  {
-    id: "qr",
-    name: "QR Tools",
-    description: "Create and scan QR codes easily.",
-    icon: QrCode,
-    color: "bg-blue-50 text-blue-600",
-  },
-  {
-    id: "notes",
-    name: "Notes",
-    description: "Capture your thoughts and ideas.",
-    icon: FileText,
-    color: "bg-amber-50 text-amber-600",
-  },
-  {
-    id: "todo",
-    name: "To-do List",
-    description: "Organize tasks and stay productive.",
-    icon: CheckSquare,
-    color: "bg-emerald-50 text-emerald-600",
-  },
-  {
-    id: "calculator",
-    name: "Calculator",
-    description: "Quick calculations whenever you need.",
-    icon: Calculator,
-    color: "bg-violet-50 text-violet-600",
-  },
-  {
-    id: "password",
-    name: "Password Generator",
-    description: "Generate strong and secure passwords.",
-    icon: LockKeyhole,
-    color: "bg-rose-50 text-rose-600",
-  },
-  {
-    id: "text",
-    name: "Text Tools",
-    description: "Format, transform and analyze text.",
-    icon: Type,
-    color: "bg-cyan-50 text-cyan-600",
-  },
-  {
-    id: "bill-splitter",
-    name: "Bill Splitter",
-    description: "Split a shared bill and tip fairly.",
-    icon: Receipt,
-    color: "bg-fuchsia-50 text-fuchsia-600",
-  },
-  {
-    id: "converter",
-    name: "Unit Converter",
-    description: "Convert units quickly and accurately.",
-    icon: ArrowRight,
-    color: "bg-orange-50 text-orange-600",
-  },
-  {
-    id: "time",
-    name: "Time Tools",
-    description: "Timers, stopwatch and time utilities.",
-    icon: Clock,
-    color: "bg-indigo-50 text-indigo-600",
-  },
-];
+import { TOOLS } from "../config/tools";
 
 export function App() {
   const [search, setSearch] = useState("");
-  const [updateAvailable, setUpdateAvailable] = useState(false);
+  const { hasUpdate } = useUpdates();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    let active = true;
-
-    const checkUpdate = async () => {
-      try {
-        const response = await fetch(`/version.json?t=${Date.now()}`, {
-          cache: "no-store",
-        });
-
-        if (!response.ok) return;
-
-        const data: { version?: string } = await response.json();
-
-        if (
-          active &&
-          data.version &&
-          compareVersions(data.version, APP_VERSION) > 0
-        ) {
-          setUpdateAvailable(true);
-        }
-      } catch {
-        // Keep the update indicator hidden if the check fails.
-      }
-    };
-
-    checkUpdate();
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const filteredTools = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    if (!query) return tools;
+    if (!query) return TOOLS;
 
-    return tools.filter(
+    return TOOLS.filter(
       (tool) =>
         tool.name.toLowerCase().includes(query) ||
-        tool.description.toLowerCase().includes(query)
+        tool.description.toLowerCase().includes(query),
     );
   }, [search]);
 
   return (
-    <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a]">
-      <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between px-3 sm:h-[68px] sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 sm:gap-3">
+    <div className="min-h-screen bg-[#f8f9fc] text-[#0f172a] dark:bg-[#0b1120] dark:text-slate-100">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-3 sm:h-[72px] sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 sm:gap-3.5">
             <button
               onClick={() => navigate("/tools/about")}
               aria-label="About and updates"
-              className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 sm:h-11 sm:w-11"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 dark:focus-visible:ring-indigo-900 sm:h-12 sm:w-12"
             >
-              <img
-                src="/icon/image.png"
-                alt="PocketTools"
-                className="h-9 w-9 rounded-xl object-contain shadow-sm sm:h-10 sm:w-10"
-              />
-              {updateAvailable && (
-                <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
+              <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-white! shadow-sm ring-1 ring-slate-200/70 dark:ring-slate-700">
+                <img
+                  src="/icon/image.png"
+                  alt="PocketTools"
+                  className="h-full w-full scale-[1.32] object-contain"
+                />
+              </span>
+              {hasUpdate && (
+                <span
+                  aria-label="Update available"
+                  className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-red-500 dark:border-slate-900"
+                />
               )}
             </button>
 
             <Link to="/" className="min-w-0">
-              <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white sm:text-lg">
                 PocketTools
               </h1>
-              <p className="hidden text-xs text-slate-500 sm:block">
+              <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
                 Everyday tools, one place
               </p>
             </Link>
           </div>
+
+          <Link
+            to="/setting"
+            aria-label={hasUpdate ? "Settings (update available)" : "Settings"}
+            className="relative hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300 sm:inline-flex"
+          >
+            <span className="relative inline-flex">
+              <Settings size={17} />
+              {hasUpdate && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500 dark:border-slate-800"
+                />
+              )}
+            </span>
+            <span>Settings</span>
+          </Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-3 pb-24 pt-4 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
         <section className="mx-auto mb-7 max-w-3xl text-center sm:mb-10">
           <div className="mb-5 hidden items-center justify-center sm:flex">
-            <span className="rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
+            <span className="rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
               Simple tools. Everyday productivity.
             </span>
           </div>
 
-          <h2 className="hidden text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:block lg:text-5xl">
+          <h2 className="hidden text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white sm:block lg:text-5xl">
             Everything you need,
             <br />
             all in one place.
           </h2>
 
-          <p className="mx-auto mt-5 hidden max-w-2xl text-base leading-7 text-slate-500 sm:block">
+          <p className="mx-auto mt-5 hidden max-w-2xl text-base leading-7 text-slate-500 dark:text-slate-400 sm:block">
             A collection of simple and useful tools designed to make your
             everyday tasks easier. Fast, private and easy to use.
           </p>
@@ -209,25 +112,22 @@ export function App() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search tools..."
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 sm:h-14 sm:rounded-2xl sm:pl-11 sm:text-base sm:shadow-sm"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-indigo-900/50 sm:h-14 sm:rounded-2xl sm:pl-11 sm:text-base sm:shadow-sm"
             />
           </div>
         </section>
 
-        <nav
-          aria-label="Quick links"
-          className="mb-8 hidden gap-3 sm:flex"
-        >
+        <nav aria-label="Quick links" className="mb-8 hidden gap-3 sm:flex">
           <Link
             to="/tools/favorites"
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
           >
             <Heart size={17} />
             Favorites
           </Link>
           <Link
             to="/tools/history"
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
           >
             <History size={17} />
             History
@@ -237,10 +137,10 @@ export function App() {
         <section>
           <div className="mb-3 flex items-center justify-between sm:mb-6">
             <div>
-              <p className="hidden text-sm font-medium text-indigo-600 sm:block">
+              <p className="hidden text-sm font-medium text-indigo-600 dark:text-indigo-400 sm:block">
                 EXPLORE
               </p>
-              <h3 className="text-base font-bold text-slate-900 sm:mt-1 sm:text-2xl">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white sm:mt-1 sm:text-2xl">
                 All tools
               </h3>
             </div>
@@ -259,7 +159,7 @@ export function App() {
                   <Link
                     key={tool.id}
                     to={`/tools/${tool.id}`}
-                    className="group flex min-h-[105px] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-3 text-center shadow-sm transition active:scale-[0.97] hover:border-indigo-200 sm:min-h-[190px] sm:items-stretch sm:justify-start sm:rounded-2xl sm:p-6 sm:text-left sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-indigo-100/50"
+                    className="group flex min-h-[105px] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-1.5 py-3 text-center shadow-sm transition active:scale-[0.97] hover:border-indigo-200 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/50 sm:min-h-[190px] sm:items-stretch sm:justify-start sm:rounded-2xl sm:p-6 sm:text-left sm:hover:-translate-y-1 sm:hover:shadow-lg sm:hover:shadow-indigo-100/50 dark:sm:hover:shadow-none"
                   >
                     <div className="mb-2 flex w-full items-center justify-center sm:mb-5 sm:justify-between">
                       <div
@@ -270,28 +170,18 @@ export function App() {
 
                       <ArrowUpRight
                         size={18}
-                        className="hidden text-slate-300 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-indigo-500 sm:block"
+                        className="hidden text-slate-300 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-indigo-500 dark:text-slate-600 dark:group-hover:text-indigo-400 sm:block"
                       />
                     </div>
 
-                    <h4 className="text-[11px] font-bold leading-tight text-slate-800 sm:text-base">
+                    <h4 className="text-[11px] font-bold leading-tight text-slate-800 dark:text-slate-100 sm:text-base">
                       <span className="sm:hidden">
-                        {tool.id === "password"
-                          ? "Password"
-                          : tool.id === "bill-splitter"
-                            ? "Bill Split"
-                            : tool.id === "converter"
-                              ? "Converter"
-                              : tool.id === "calculator"
-                                ? "Calculator"
-                                : tool.id === "todo"
-                                  ? "To-do List"
-                                  : tool.name}
+                        {tool.shortName ?? tool.name}
                       </span>
                       <span className="hidden sm:inline">{tool.name}</span>
                     </h4>
 
-                    <p className="mt-2 hidden text-sm leading-6 text-slate-500 sm:block">
+                    <p className="mt-2 hidden text-sm leading-6 text-slate-500 dark:text-slate-400 sm:block">
                       {tool.description}
                     </p>
                   </Link>
@@ -299,10 +189,12 @@ export function App() {
               })}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center dark:border-slate-700 dark:bg-slate-900">
               <Search className="mx-auto mb-3 text-slate-400" size={28} />
-              <p className="font-semibold text-slate-700">No tools found</p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="font-semibold text-slate-700 dark:text-slate-200">
+                No tools found
+              </p>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Try searching with another keyword.
               </p>
             </div>
@@ -324,20 +216,20 @@ export function App() {
               </p>
             </div>
 
-            <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 lg:flex">
+            <div className="hidden h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-white/25 bg-white! p-1 shadow-lg lg:flex">
               <img
                 src="/icon/image.png"
-                alt=""
-                className="h-16 w-16 rounded-2xl object-cover"
+                alt="PocketTools"
+                className="h-full w-full scale-[1.28] object-contain"
               />
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="hidden border-t border-slate-200 bg-white sm:block">
+      <footer className="hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 sm:block">
         <div className="mx-auto max-w-7xl px-6 py-6 text-center text-sm text-slate-400">
-          Â© {new Date().getFullYear()} PocketTools. Built for everyday use.
+          © {new Date().getFullYear()} PocketTools. Built for everyday use.
         </div>
       </footer>
 

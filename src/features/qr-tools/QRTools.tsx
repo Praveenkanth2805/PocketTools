@@ -22,6 +22,7 @@ export function QRTools() {
       });
 
       setImage(data);
+      setResult("");
 
 const history = getSaved<(string | { value: string; timestamp: number })[]>(
   STORAGE_KEYS.history,
@@ -110,7 +111,7 @@ save(STORAGE_KEYS.history, [
             <img
               src={image}
               alt="Generated QR code"
-              className="w-52 rounded-xl border p-2"
+              className="w-52 rounded-xl border bg-white! p-2"
             />
 
             <div className="grid w-full max-w-sm grid-cols-2 gap-2">

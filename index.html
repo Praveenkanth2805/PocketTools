@@ -7,6 +7,23 @@
     <meta name="description" content="PocketTools - Your everyday tools in one place." />
     <title>PocketTools - Everyday Tools</title>
     <link rel="icon" type="image/svg+xml" href="/icon/pockettools.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("pt_theme") || "system";
+          var dark =
+            saved === "dark" ||
+            (saved === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#0f172a");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

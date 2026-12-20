@@ -5,30 +5,10 @@ import {
   Heart,
   Plus,
   ArrowUpRight,
-  Calculator,
-  QrCode,
-  FileText,
-  CheckSquare,
-  LockKeyhole,
-  Type,
-  ArrowRight,
-  Clock,
-  Receipt,
 } from "lucide-react";
 import { Panel } from "../../components/layout/Panel";
+import { TOOLS } from "../../config/tools";
 import { getSaved, save, STORAGE_KEYS } from "../../services/storage/local-storage";
-
-const tools = [
-  { id: "qr", name: "QR Tools", icon: QrCode, color: "bg-blue-50 text-blue-600" },
-  { id: "notes", name: "Notes", icon: FileText, color: "bg-amber-50 text-amber-600" },
-  { id: "todo", name: "To-do List", icon: CheckSquare, color: "bg-emerald-50 text-emerald-600" },
-  { id: "calculator", name: "Calculator", icon: Calculator, color: "bg-violet-50 text-violet-600" },
-  { id: "password", name: "Password Generator", icon: LockKeyhole, color: "bg-rose-50 text-rose-600" },
-  { id: "text", name: "Text Tools", icon: Type, color: "bg-cyan-50 text-cyan-600" },
-  { id: "bill-splitter", name: "Bill Splitter", icon: Receipt, color: "bg-fuchsia-50 text-fuchsia-600" },
-  { id: "converter", name: "Unit Converter", icon: ArrowRight, color: "bg-orange-50 text-orange-600" },
-  { id: "time", name: "Time Tools", icon: Clock, color: "bg-indigo-50 text-indigo-600" },
-];
 
 export function FavoritesPage() {
   const [favorites, setFavorites] = useState<string[]>(() =>
@@ -46,8 +26,8 @@ export function FavoritesPage() {
     save(STORAGE_KEYS.favorites, next);
   };
 
-  const favoriteTools = tools.filter(({ id }) => favorites.includes(id));
-  const availableTools = tools.filter(({ id }) => !favorites.includes(id));
+  const favoriteTools = TOOLS.filter(({ id }) => favorites.includes(id));
+  const availableTools = TOOLS.filter(({ id }) => !favorites.includes(id));
 
   return (
     <Panel>

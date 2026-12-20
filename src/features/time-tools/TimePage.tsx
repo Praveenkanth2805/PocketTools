@@ -26,7 +26,6 @@ export function TimePage() {
   useEffect(() => {
     if (!timerRunning) return;
 
-    timerEnd.current = Date.now() + remaining;
     const id = window.setInterval(() => {
       const next = Math.max(0, timerEnd.current - Date.now());
       setRemaining(next);
@@ -39,7 +38,6 @@ export function TimePage() {
   useEffect(() => {
     if (!stopwatchRunning) return;
 
-    stopwatchStart.current = Date.now() - elapsedBase.current;
     const id = window.setInterval(() => setElapsed(Date.now() - stopwatchStart.current), 16);
 
     return () => window.clearInterval(id);
@@ -84,7 +82,12 @@ export function TimePage() {
 
         <div className="mt-4 flex gap-2">
           <button
-            onClick={() => setTimerRunning(!timerRunning)}
+            onClick={() => {
+              if (!timerRunning) {
+                timerEnd.current = Date.now() + remaining;
+              }
+              setTimerRunning(!timerRunning);
+            }}
             disabled={remaining === 0 || !Number.isFinite(Number(durationInput)) || Number(durationInput) <= 0}
             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
           >
@@ -115,7 +118,11 @@ export function TimePage() {
         <div className="flex justify-center gap-2">
           <button
             onClick={() => {
-              if (stopwatchRunning) elapsedBase.current = elapsed;
+              if (stopwatchRunning) {
+                elapsedBase.current = elapsed;
+              } else {
+                stopwatchStart.current = Date.now() - elapsedBase.current;
+              }
               setStopwatchRunning(!stopwatchRunning);
             }}
             className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"

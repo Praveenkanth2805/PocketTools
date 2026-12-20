@@ -69,6 +69,16 @@ const BillSplitterPage = lazy(() =>
     default: module.BillSplitterPage,
   })),
 );
+const SpiritLevelPage = lazy(() =>
+  import("../spirit-level/SpiritLevelPage").then((module) => ({
+    default: module.SpiritLevelPage,
+  })),
+);
+const CompassPage = lazy(() =>
+  import("../compass/CompassPage").then((module) => ({
+    default: module.CompassPage,
+  })),
+);
 
 const tools: Record<string, { title: string; component: React.ReactNode }> = {
   qr: { title: "QR Tools", component: <QRTools /> },
@@ -80,6 +90,8 @@ const tools: Record<string, { title: string; component: React.ReactNode }> = {
   "bill-splitter": { title: "Bill Splitter", component: <BillSplitterPage /> },
   converter: { title: "Unit Converter", component: <ConverterPage /> },
   time: { title: "Time Tools", component: <TimePage /> },
+  "spirit-level": { title: "Spirit Level", component: <SpiritLevelPage /> },
+  compass: { title: "Compass", component: <CompassPage /> },
   favorites: { title: "Favorites", component: <FavoritesPage /> },
   history: { title: "History", component: <HistoryPage /> },
   settings: { title: "Settings", component: <SettingsPage /> },

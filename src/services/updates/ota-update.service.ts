@@ -41,8 +41,8 @@ function getOtaBuildNumber(version: string): number {
 }
 
 function compareVersions(left: string, right: string): number {
-  const a = left.split(".").map(Number);
-  const b = right.split(".").map(Number);
+  const a = left.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  const b = right.split(".").map((part) => Number.parseInt(part, 10) || 0);
 
   for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
     const difference = (a[i] || 0) - (b[i] || 0);
@@ -50,6 +50,28 @@ function compareVersions(left: string, right: string): number {
   }
 
   return 0;
+}
+
+export async function checkForWebUpdate(currentVersion: string): Promise<string | null> {
+  const response = await fetch(`/version.json?t=${Date.now()}`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Version check failed");
+  }
+
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("json")) {
+    throw new Error("Version response was not JSON");
+  }
+
+  const data: { version?: string } = await response.json();
+  if (!data.version) {
+    throw new Error("Version is missing");
+  }
+
+  return compareVersions(data.version, currentVersion) > 0 ? data.version : null;
 }
 
 async function getGitHubReleases(): Promise<GitHubRelease[]> {
@@ -105,7 +127,7 @@ export async function checkForOtaUpdate(): Promise<OtaUpdateInfo | null> {
   );
 
   if (!asset) {
-    throw new Error("OTA ZIP asset is missing from the GitHub release.");
+    return null;
   }
 
   return {
@@ -155,7 +177,7 @@ export async function checkForApkUpdate(): Promise<ApkUpdateInfo | null> {
   );
 
   if (!asset) {
-    throw new Error("APK asset is missing from the latest release.");
+    return null;
   }
 
   return {

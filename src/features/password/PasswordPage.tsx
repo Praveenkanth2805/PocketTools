@@ -85,7 +85,27 @@ export function PasswordPage() {
           <p className="break-all font-mono text-base leading-7 text-slate-900">{password}</p>
 
           <button
-            onClick={async () => { await navigator.clipboard.writeText(password); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }}
+            onClick={async () => {
+              try {
+                if (navigator.clipboard?.writeText) {
+                  await navigator.clipboard.writeText(password);
+                } else {
+                  const area = document.createElement("textarea");
+                  area.value = password;
+                  area.style.position = "fixed";
+                  area.style.opacity = "0";
+                  document.body.appendChild(area);
+                  area.select();
+                  const ok = document.execCommand("copy");
+                  area.remove();
+                  if (!ok) throw new Error("Copy failed");
+                }
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 1600);
+              } catch {
+                setCopied(false);
+              }
+            }}
             className="mt-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2 font-sans text-sm font-semibold text-indigo-600 shadow-sm"
           >
             {copied ? <Check size={16} /> : <Copy size={16} />}
